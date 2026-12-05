@@ -497,7 +497,15 @@ function renderTrainingViews(categoryFilter) {
                     <td class="py-4 px-6 font-semibold text-slate-800">${t.time}</td>
                     <td class="py-4 px-6 text-slate-600"><i class="fa-solid fa-location-dot text-red-500 mr-1.5"></i>${t.location}</td>
                     <td class="py-4 px-6 font-medium text-slate-800">${t.trainer}</td>
-                    ${isAdminMode ? `<td class="py-4 px-6 text-right"><button onclick="openQuickTrainingModal(${realIndex})" class="bg-amber-300 hover:bg-amber-400 text-slate-950 font-bold px-3 py-1.5 rounded-lg text-xs transition"><i class="fa-solid fa-pen mr-1"></i> Bearbeiten</button></td>` : ''}
+                    <td class="py-4 px-6 text-right whitespace-nowrap">
+                        <div class="inline-flex items-center gap-2">
+                            <a href="kontakt.html?gruppe=${encodeURIComponent(t.group)}#probetraining"
+                               class="bg-blue-50 hover:bg-atsvBlue text-atsvBlue hover:text-white font-bold px-3 py-1.5 rounded-lg border border-blue-200 hover:border-atsvBlue text-xs transition inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-person-running"></i> Probetraining
+                            </a>
+                            ${isAdminMode ? `<button onclick="openQuickTrainingModal(${realIndex})" class="bg-amber-300 hover:bg-amber-400 text-slate-950 font-bold px-3 py-1.5 rounded-lg text-xs transition"><i class="fa-solid fa-pen mr-1"></i> Bearbeiten</button>` : ''}
+                        </div>
+                    </td>
                 </tr>
             `;
         }).join('');
@@ -509,19 +517,22 @@ function renderTrainingViews(categoryFilter) {
         mobileCards.innerHTML = filtered.map(t => {
             const realIndex = training.indexOf(t);
             return `
-                <div class="bg-white p-5 rounded-2xl shadow-md border border-slate-200 space-y-3">
-                    <div class="flex justify-between items-start gap-2">
-                        <div>
-                            <span class="text-[10px] font-extrabold uppercase tracking-wider bg-blue-50 text-atsvBlue px-2.5 py-0.5 rounded-full">${t.category}</span>
-                            <h3 class="text-base font-display font-bold text-slate-900 mt-1">${t.group}</h3>
-                            <span class="text-xs text-slate-500">Jahrgang: ${t.year}</span>
-                        </div>
-                        ${isAdminMode ? `<button onclick="openQuickTrainingModal(${realIndex})" class="bg-amber-300 text-slate-950 font-bold px-3 py-1.5 rounded-lg text-xs shrink-0"><i class="fa-solid fa-pen"></i></button>` : ''}
+                <div class="pt-2 border-t border-slate-100 space-y-1.5 text-xs text-slate-700">
+                        <p><strong class="text-atsvBlue"><i class="fa-regular fa-calendar w-4"></i> ${t.day}:</strong> ${t.time}</p>
+                        <p><i class="fa-solid fa-location-dot text-red-500 w-4"></i> ${t.location}</p>
+                        <p><i class="fa-solid fa-user-check text-emerald-600 w-4"></i> Trainer/in: ${t.trainer}</p>
                     </div>
                     <div class="pt-2 border-t border-slate-100 space-y-1.5 text-xs text-slate-700">
                         <p><strong class="text-atsvBlue"><i class="fa-regular fa-calendar w-4"></i> ${t.day}:</strong> ${t.time}</p>
                         <p><i class="fa-solid fa-location-dot text-red-500 w-4"></i> ${t.location}</p>
                         <p><i class="fa-solid fa-user-check text-emerald-600 w-4"></i> Trainer/in: ${t.trainer}</p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100">
+                        <a href="kontakt.html?gruppe=${encodeURIComponent(t.group)}#probetraining"
+                           class="w-full inline-flex items-center justify-center gap-2 bg-blue-50 hover:bg-atsvBlue text-atsvBlue hover:text-white font-bold text-xs px-4 py-2.5 rounded-xl border border-blue-200 hover:border-atsvBlue transition">
+                            <i class="fa-solid fa-person-running"></i>
+                            <span>Probetraining für diese Gruppe anfragen</span>
+                        </a>
                     </div>
                 </div>
             `;
@@ -987,10 +998,3 @@ function initMobileStickyCTA() {
     window.addEventListener('resize', updateBarVisibility, { passive: true });
     updateBarVisibility();
 }
-<div class="pt-4 mt-4 border-t border-slate-100">
-    <a href="kontakt.html?gruppe=${encodeURIComponent(t.group || t.ageGroup || t.title)}#probetraining"
-       class="w-full inline-flex items-center justify-center gap-2 bg-blue-50 hover:bg-atsvBlue text-atsvBlue hover:text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl border border-blue-200 hover:border-atsvBlue transition">
-        <i class="fa-solid fa-person-running"></i>
-        <span>Probetraining für diese Gruppe anfragen</span>
-    </a>
-</div>
