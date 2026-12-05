@@ -878,3 +878,119 @@ function switchAdminSubTab(subTabId) {
     if (activePanel) activePanel.classList.remove('hidden');
     if (activeBtn)   activeBtn.className = "admin-subtab-btn bg-white text-slate-900 font-bold px-4 py-3.5 rounded-2xl shadow-sm border-2 border-atsvBlue transition flex items-center justify-center gap-2 text-xs sm:text-sm";
 }
+// ==================== PROBETRAINING GRUPPEN-VORAUSWAHL ====================
+function initProbetrainingPreselect() {
+    const select = document.getElementById('trial-group');
+    if (!select) return;
+
+    const params = new URLSearchParams(window.location.search);
+    const rawGroup = params.get('gruppe');
+    if (!rawGroup) return;
+
+    const query = rawGroup.trim().toLowerCase();
+    const options = Array.from(select.options);
+
+    // 1. Exakter oder Teil-Treffer in den vorhandenen Dropdown-Optionen suchen
+    let matched = options.find(opt =>
+        opt.value.toLowerCase() === query ||
+        opt.textContent.toLowerCase().includes(query) ||
+        query.includes(opt.value.toLowerCase())
+    );
+
+    // 2. Falls ein spezifischer Gruppenname übergeben wurde, dynamisch ergänzen & auswählen
+    if (!matched) {
+        matched = document.createElement('option');
+        matched.value = rawGroup.trim();
+        matched.textContent = rawGroup.trim();
+        select.insertBefore(matched, select.options[1] || null);
+    }
+
+    select.value = matched.value;
+
+    const banner = document.getElementById('preselect-banner');
+    const label  = document.getElementById('preselect-banner-label');
+    if (banner && label) {
+        label.textContent = matched.textContent;
+        banner.classList.remove('hidden');
+    }
+}
+
+// ==================== MOBILE STICKY CONVERSION-LEISTE (< 768px) ====================
+function initMobileStickyCTA() {
+    if (document.getElementById('mobile-sticky-cta')) return;
+
+    const bar = document.createElement('div');
+    bar.id = 'mobile-sticky-cta';
+    bar.className = 'fixed bottom-0 left-0 right-0 z-40 md:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 py-2.5 shadow-[0_-4px_20px_rgba(15,23,42,0.10)] transition-all duration-300 transform translate-y-full opacity-0 pointer-events-none';
+    bar.innerHTML = `
+        <a href="kontakt.html#probetraining"
+           class="w-full bg-atsvRed hover:bg-red-700 active:scale-[0.99] text-white font-bold py-3 px-4 rounded-xl shadow-md transition flex items-center justify-center gap-2 text-sm">
+            <i class="fa-solid fa-person-running"></i>
+            <span>Probetraining anfragen</span>
+        </a>
+    `;
+    document.body.appendChild(bar);
+
+    const heroCta     = document.getElementById('hero-cta-group') || document.querySelector('main > section:first-of-type a[href*="kontakt.html"]');
+    const formSection = document.getElementById('probetraining');
+    const footerEl    = document.querySelector('footer');
+
+    let heroPassed    = !heroCta; // Auf Unterseiten ohne Hero-CTA sofort aktiv (außer Form/Footer im Blick)
+    let formVisible   = false;
+    let footerVisible = false;
+
+    function updateBarVisibility() {
+        const isMobile = window.innerWidth < 768;
+        const shouldShow = isMobile && heroPassed && !formVisible && !footerVisible;
+        if (shouldShow) {
+            bar.classList.remove('translate-y-full', 'opacity-0', 'pointer-events-none');
+            bar.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
+        } else {
+            bar.classList.add('translate-y-full', 'opacity-0', 'pointer-events-none');
+            bar.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
+        }
+    }
+
+    if ('IntersectionObserver' in window) {
+        if (heroCta) {
+            const heroObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    // Erst einblenden, wenn am Hero-Button nach unten vorbeigescrollt wurde
+                    heroPassed = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+                    updateBarVisibility();
+                });
+            }, { threshold: 0 });
+            heroObserver.observe(heroCta);
+        }
+
+        if (formSection) {
+            const formObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    formVisible = entry.isIntersecting;
+                    updateBarVisibility();
+                });
+            }, { threshold: 0.1 });
+            formObserver.observe(formSection);
+        }
+
+        if (footerEl) {
+            const footerObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    footerVisible = entry.isIntersecting;
+                    updateBarVisibility();
+                });
+            }, { threshold: 0.05 });
+            footerObserver.observe(footerEl);
+        }
+    }
+
+    window.addEventListener('resize', updateBarVisibility, { passive: true });
+    updateBarVisibility();
+}
+<div class="pt-4 mt-4 border-t border-slate-100">
+    <a href="kontakt.html?gruppe=${encodeURIComponent(t.group || t.ageGroup || t.title)}#probetraining"
+       class="w-full inline-flex items-center justify-center gap-2 bg-blue-50 hover:bg-atsvBlue text-atsvBlue hover:text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl border border-blue-200 hover:border-atsvBlue transition">
+        <i class="fa-solid fa-person-running"></i>
+        <span>Probetraining für diese Gruppe anfragen</span>
+    </a>
+</div>
