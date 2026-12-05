@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sportabzeichen &amp; Kontakt – Ahrensburger TSV Leichtathletik</title>
-    <meta name="description" content="Probetraining anfragen, Deutsches Sportabzeichen und Kontakt zum Trainerteam der Leichtathletik-Abteilung des Ahrensburger TSV in Ahrensburg.">
+    <title>Sportabzeichen &amp; Probetraining – Ahrensburger TSV Leichtathletik</title>
+    <meta name="description" content="Unverbindliches Probetraining anfragen oder alle Infos zum Deutschen Sportabzeichen beim Ahrensburger TSV Leichtathletik erhalten.">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -14,8 +14,10 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
     <style>
+        html { scroll-behavior: smooth; }
         body { font-family: 'Inter', sans-serif; }
         h1, h2, h3, .font-display { font-family: 'Montserrat', sans-serif; }
+        #probetraining, #sportabzeichen { scroll-margin-top: 7rem; }
         ::-webkit-scrollbar { height: 6px; width: 8px; }
         ::-webkit-scrollbar-track { background: #f1f5f9; }
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
@@ -26,7 +28,7 @@
 
     <div id="toast-container" class="fixed bottom-5 right-5 left-5 sm:left-auto z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-    <!-- Admin Quick Toolbar -->
+    <!-- Admin Quick Toolbar (im Production-Build ausgeblendet) -->
     <div id="admin-quick-toolbar" class="hidden bg-amber-400 text-slate-950 border-b border-amber-500 sticky top-0 z-50 shadow-md">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
             <div class="flex items-center gap-2">
@@ -47,10 +49,10 @@
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
             <div class="flex items-center gap-2 text-center sm:text-left">
                 <span class="bg-atsvRed text-white px-2 py-0.5 rounded font-bold text-[10px] uppercase tracking-wider shrink-0">ATSV 1874</span>
-                <span class="truncate">Sporthalle &amp; Sportplatz Am Reesenbüttel • 22926 Ahrensburg</span>
+                <span class="truncate">Sportplatz Am Reesenbüttel &amp; Sporthalle Reesenbüttel • 22926 Ahrensburg</span>
             </div>
             <div class="flex items-center gap-3 sm:gap-4 shrink-0">
-                <a href="kontakt.html" class="hover:text-amber-300 transition hidden md:inline-flex items-center gap-1"><i class="fa-solid fa-envelope"></i> kontakt@meinatsv.de</a>
+                <a href="kontakt.html#probetraining" class="hover:text-amber-300 transition hidden md:inline-flex items-center gap-1"><i class="fa-solid fa-envelope"></i> kontakt@meinatsv.de</a>
                 <button onclick="toggleAdminMode()" id="admin-top-btn" class="bg-white/15 hover:bg-white/25 px-3 py-1 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 border border-white/15">
                     <i class="fa-solid fa-lock text-amber-400" id="admin-icon"></i>
                     <span id="admin-btn-text">Redaktions- &amp; Admin-Modus</span>
@@ -74,11 +76,12 @@
                 <a href="trainingszeiten.html" class="nav-link px-3.5 py-2.5 rounded-xl transition text-slate-700 hover:text-atsvBlue hover:bg-slate-100" data-tab="trainingszeiten">Trainingszeiten</a>
                 <a href="aktuelles.html" class="nav-link px-3.5 py-2.5 rounded-xl transition text-slate-700 hover:text-atsvBlue hover:bg-slate-100" data-tab="aktuelles">Aktuelles &amp; Berichte</a>
                 <a href="termine.html" class="nav-link px-3.5 py-2.5 rounded-xl transition text-slate-700 hover:text-atsvBlue hover:bg-slate-100" data-tab="termine">Termine &amp; Kalender</a>
-                <a href="kontakt.html" class="nav-link px-3.5 py-2.5 rounded-xl transition text-slate-700 hover:text-atsvBlue hover:bg-slate-100" data-tab="kontakt">Sportabzeichen &amp; Kontakt</a>
+                <a href="rekorde.html" class="nav-link px-3.5 py-2.5 rounded-xl transition text-slate-700 hover:text-atsvBlue hover:bg-slate-100" data-tab="rekorde">Vereinsrekorde</a>
+                <a href="kontakt.html" class="nav-link px-3.5 py-2.5 rounded-xl transition text-atsvBlue bg-blue-50/80" data-tab="kontakt">Sportabzeichen &amp; Kontakt</a>
                 <a href="admin.html" id="nav-admin-tab" class="hidden px-3.5 py-2.5 rounded-xl text-slate-900 bg-amber-300 hover:bg-amber-400 transition items-center gap-1.5 font-bold shadow-sm" data-tab="admin"><i class="fa-solid fa-sliders"></i> CMS Verwaltung</a>
             </nav>
             <div class="flex items-center gap-2 sm:gap-3">
-                <a href="kontakt.html" class="hidden sm:inline-flex lg:hidden xl:inline-flex bg-atsvRed hover:bg-red-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition items-center gap-1.5"><i class="fa-solid fa-person-running"></i> Probetraining</a>
+                <a href="kontakt.html#probetraining" class="hidden sm:inline-flex lg:hidden xl:inline-flex bg-atsvRed hover:bg-red-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition items-center gap-1.5"><i class="fa-solid fa-person-running"></i> Probetraining</a>
                 <button onclick="toggleMobileDrawer()" aria-label="Menü öffnen" class="lg:hidden p-3 rounded-xl text-slate-800 bg-slate-100 hover:bg-slate-200 transition"><i class="fa-solid fa-bars text-xl"></i></button>
             </div>
         </div>
@@ -97,136 +100,240 @@
                 <a href="trainingszeiten.html" class="w-full text-left px-4 py-3.5 rounded-xl text-slate-800 hover:bg-blue-50 hover:text-atsvBlue transition flex items-center gap-3"><i class="fa-solid fa-stopwatch w-5 text-atsvRed"></i> Trainingszeiten</a>
                 <a href="aktuelles.html" class="w-full text-left px-4 py-3.5 rounded-xl text-slate-800 hover:bg-blue-50 hover:text-atsvBlue transition flex items-center gap-3"><i class="fa-solid fa-newspaper w-5 text-atsvBlue"></i> Aktuelles &amp; Berichte</a>
                 <a href="termine.html" class="w-full text-left px-4 py-3.5 rounded-xl text-slate-800 hover:bg-blue-50 hover:text-atsvBlue transition flex items-center gap-3"><i class="fa-solid fa-calendar-days w-5 text-emerald-600"></i> Termine &amp; Kalender</a>
-                <a href="kontakt.html" class="w-full text-left px-4 py-3.5 rounded-xl text-slate-800 hover:bg-blue-50 hover:text-atsvBlue transition flex items-center gap-3"><i class="fa-solid fa-award w-5 text-orange-500"></i> Sportabzeichen &amp; Kontakt</a>
+                <a href="rekorde.html" class="w-full text-left px-4 py-3.5 rounded-xl text-slate-800 hover:bg-blue-50 hover:text-atsvBlue transition flex items-center gap-3"><i class="fa-solid fa-trophy w-5 text-amber-500"></i> Vereinsrekorde</a>
+                <a href="kontakt.html" class="w-full text-left px-4 py-3.5 rounded-xl text-atsvBlue bg-blue-50 font-bold transition flex items-center gap-3"><i class="fa-solid fa-award w-5 text-orange-500"></i> Sportabzeichen &amp; Kontakt</a>
                 <a href="admin.html" id="mobile-admin-tab" class="hidden w-full text-left px-4 py-3.5 rounded-xl text-slate-900 bg-amber-300 font-bold transition flex items-center gap-3 mt-2"><i class="fa-solid fa-sliders w-5"></i> CMS Verwaltung</a>
             </nav>
         </div>
         <div class="p-5 border-t border-slate-100 bg-slate-50 space-y-3">
-            <a href="kontakt.html" class="w-full bg-atsvRed text-white font-bold py-3.5 rounded-xl shadow text-sm flex items-center justify-center gap-2"><i class="fa-solid fa-paper-plane"></i> Probetraining anfragen</a>
+            <a href="kontakt.html#probetraining" class="w-full bg-atsvRed text-white font-bold py-3.5 rounded-xl shadow text-sm flex items-center justify-center gap-2"><i class="fa-solid fa-paper-plane"></i> Probetraining anfragen</a>
             <button onclick="toggleAdminMode()" class="w-full bg-slate-200 text-slate-800 font-semibold py-2.5 rounded-xl text-xs flex items-center justify-center gap-2"><i class="fa-solid fa-lock"></i> Admin-Modus umschalten</button>
         </div>
     </aside>
 
     <!-- Main Content -->
     <main class="flex-grow py-10 sm:py-14">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14 sm:space-y-20">
 
-            <!-- Page Header -->
-            <div class="text-center max-w-2xl mx-auto mb-12">
-                <span class="text-xs font-extrabold uppercase tracking-wider text-atsvRed">Abteilung &amp; Service</span>
-                <h1 class="text-3xl sm:text-4xl font-display font-black text-slate-900 mt-1 mb-3">Sportabzeichen, Trainer &amp; Kontakt</h1>
-                <p class="text-slate-600 text-sm sm:text-base">Alle Infos zum Deutschen Sportabzeichen in Ahrensburg, unsere Ansprechpartner sowie dein direkter Draht zum Probetraining.</p>
-            </div>
+            <!-- Seitenkopf + Schnellsprung-Buttons -->
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-atsvRed">Mitmachen &amp; Kontakt</span>
+                <h1 class="text-3xl sm:text-4xl font-display font-black text-slate-900">Probetraining &amp; Deutsches Sportabzeichen</h1>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    Du möchtest unverbindlich ins Training hineinschnuppern oder das Deutsche Sportabzeichen ablegen? Wähle direkt deinen Bereich:
+                </p>
 
-            <!-- Probetraining Form -->
-            <div class="bg-white rounded-3xl shadow-xl border border-slate-200 p-6 sm:p-12 max-w-3xl mx-auto mb-12">
-                <div class="mb-6">
-                    <span class="text-xs font-extrabold uppercase tracking-wider text-atsvRed">Unverbindlich reinschnuppern</span>
-                    <h2 class="text-2xl sm:text-3xl font-display font-black text-slate-900 mt-1">Probetraining vereinbaren</h2>
-                    <p class="text-slate-600 text-sm mt-1">Teile uns kurz mit, für wen du anfragst. Wir melden uns mit dem passenden Termin zurück.</p>
-                </div>
-                <form onsubmit="handleContactSubmit(event)" class="space-y-4">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Name (Athlet/in oder Elternteil) *</label>
-                            <input type="text" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-atsvBlue focus:outline-none text-sm" placeholder="z.B. Anna Meyer">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">E-Mail-Adresse *</label>
-                            <input type="email" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-atsvBlue focus:outline-none text-sm" placeholder="anna@beispiel.de">
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Altersgruppe / Bereich</label>
-                            <select class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-atsvBlue focus:outline-none text-sm bg-white">
-                                <option>U8 / U10 Kinderleichtathletik</option>
-                                <option>U12 / U14 Schüler</option>
-                                <option>U16 / U18 / U20 Jugend</option>
-                                <option>Erwachsene / Senioren (Masters)</option>
-                                <option>Laufgruppe / Sportabzeichen</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Geburtsjahr (für Gruppenzuordnung)</label>
-                            <input type="text" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-atsvBlue focus:outline-none text-sm" placeholder="z.B. 2015">
-                        </div>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Nachricht / Vorerfahrung *</label>
-                        <textarea rows="4" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-atsvBlue focus:outline-none text-sm" placeholder="Hallo ATSV-Team, wir würden gerne nächste Woche zum Probetraining vorbeikommen..."></textarea>
-                    </div>
-                    <button type="submit" class="w-full bg-atsvBlue hover:bg-atsvBlueDark text-white font-bold py-4 rounded-xl shadow-lg transition flex items-center justify-center gap-2 text-sm sm:text-base">
-                        <i class="fa-solid fa-paper-plane"></i> Anfrage an Trainerteam senden
-                    </button>
-                </form>
-            </div>
-
-            <!-- Sportabzeichen Box -->
-            <div class="bg-white rounded-3xl shadow-lg border border-slate-200 p-6 sm:p-10 mb-12 grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
-                <div class="lg:col-span-2 space-y-4">
-                    <div class="inline-flex items-center gap-2 bg-orange-100 text-atsvOrange px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider"><i class="fa-solid fa-award"></i> Deutsches Sportabzeichen (DOSB)</div>
-                    <h2 class="text-2xl sm:text-3xl font-display font-black text-slate-900">Dein Fitness-Orden beim Ahrensburger TSV</h2>
-                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">Jedes Jahr nehmen wir auf dem Sportplatz „Am Reesenbüttel" das Deutsche Sportabzeichen in Bronze, Silber und Gold ab. Eine Vereinsmitgliedschaft ist für das Training und die Abnahme nicht zwingend erforderlich – komm einfach vorbei!</p>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-sm">
-                        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
-                            <span class="font-bold text-slate-900 block"><i class="fa-regular fa-clock text-atsvBlue mr-1.5"></i> Trainings- &amp; Abnahmezeit</span>
-                            <span class="text-slate-600 text-xs">Freitags (Mai – September), 18:30 – 20:00 Uhr</span>
-                        </div>
-                        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
-                            <span class="font-bold text-slate-900 block"><i class="fa-solid fa-location-dot text-atsvRed mr-1.5"></i> Sportstätte</span>
-                            <span class="text-slate-600 text-xs">Sportplatz Am Reesenbüttel, Schimmelmannstr. 46</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="bg-gradient-to-br from-atsvBlue to-atsvBlueDark text-white p-6 rounded-2xl space-y-4">
-                    <h3 class="font-display font-bold text-lg">Sportabzeichen-Team</h3>
-                    <p class="text-xs text-blue-100 leading-relaxed">Fragen zu den Leistungsanforderungen, Schwimmnachweisen oder Gruppenterminen?</p>
-                    <div class="space-y-2 text-sm pt-2 border-t border-white/15">
-                        <p class="font-bold">Katrin Stock &amp; Prüferteam</p>
-                        <p class="text-xs text-blue-200"><i class="fa-solid fa-phone mr-1.5"></i> 0152 / 026 24 006</p>
-                        <p class="text-xs text-blue-200"><i class="fa-solid fa-envelope mr-1.5"></i> sportabzeichen@meinatsv.de</p>
-                    </div>
+                <!-- Kompakte Sprung-Buttons -->
+                <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+                    <a href="#probetraining" class="bg-atsvRed hover:bg-red-700 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-sm transition inline-flex items-center gap-2">
+                        <i class="fa-solid fa-person-running"></i>
+                        <span>Direkt zum Probetraining-Formular</span>
+                    </a>
+                    <a href="#sportabzeichen" class="bg-white hover:bg-blue-50 text-atsvBlue border border-slate-200 hover:border-atsvBlue font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-sm transition inline-flex items-center gap-2">
+                        <i class="fa-solid fa-award text-atsvOrange"></i>
+                        <span>Infos zum Sportabzeichen</span>
+                    </a>
                 </div>
             </div>
 
-            <!-- Trainerteam Cards -->
-            <div>
-                <h2 class="text-2xl font-display font-black text-slate-900 mb-6">Dein Ansprechpartner-Team</h2>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-14">
-                    <div class="bg-white p-6 rounded-2xl shadow-md border border-slate-200 flex items-start gap-4">
-                        <div class="w-12 h-12 rounded-xl bg-blue-50 text-atsvBlue flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-user-tie"></i></div>
-                        <div>
-                            <span class="text-[11px] font-extrabold uppercase text-atsvBlue">Abteilungsleitung</span>
-                            <h3 class="text-lg font-bold text-slate-900">Vorstand Leichtathletik</h3>
-                            <p class="text-xs text-slate-600 mt-1">Organisation, Meldungen &amp; Vereinsverwaltung</p>
-                            <a href="mailto:kontakt@meinatsv.de" class="text-xs font-bold text-atsvBlue hover:underline mt-2 inline-block">kontakt@meinatsv.de</a>
+            <!-- SEKTION 1: PROBETRAINING (2-Spalten-Layout Desktop / gestapelt Mobile) -->
+            <section id="probetraining" class="scroll-mt-28">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+                    <!-- Linke Spalte: Anfrage-Formular -->
+                    <div class="lg:col-span-7 bg-white rounded-3xl shadow-lg border border-slate-200 p-6 sm:p-8 lg:p-10">
+                        <div class="mb-6">
+                            <span class="inline-flex items-center gap-1.5 bg-red-50 text-atsvRed text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">
+                                <i class="fa-solid fa-person-running"></i> Unverbindlich &amp; Kostenlos
+                            </span>
+                            <h2 class="text-2xl sm:text-3xl font-display font-black text-slate-900 mt-2">Probetraining anfragen</h2>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                                Fülle kurz das Formular aus – unser Trainerteam meldet sich zeitnah mit dem passenden Treffpunkt und Termin bei dir.
+                            </p>
+                        </div>
+
+                        <!-- Hinweis-Banner bei automatischer Gruppen-Vorauswahl -->
+                        <div id="preselect-banner" class="hidden mb-5 bg-blue-50 border border-blue-200 text-atsvBlueDark px-4 py-3 rounded-2xl text-xs sm:text-sm flex items-center justify-between gap-2">
+                            <span class="flex items-center gap-2 font-semibold">
+                                <i class="fa-solid fa-circle-check text-atsvBlue"></i>
+                                <span>Trainingsgruppe vorausgewählt: <strong id="preselect-banner-label"></strong></span>
+                            </span>
+                            <button type="button" onclick="clearGroupPreselect()" class="text-xs font-bold text-slate-500 hover:text-slate-800 underline shrink-0">Ändern</button>
+                        </div>
+
+                        <form id="probetraining-form" onsubmit="handleTrialFormSubmit(event)" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="trial-name" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1.5">Vor- &amp; Nachname (Athlet/in) *</label>
+                                    <input type="text" id="trial-name" name="name" required placeholder="z. B. Mia Mustermann" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-atsvBlue focus:outline-none">
+                                </div>
+                                <div>
+                                    <label for="trial-birthyear" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1.5">Geburtsjahr *</label>
+                                    <input type="number" id="trial-birthyear" name="birthyear" required min="1930" max="2023" placeholder="z. B. 2015" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-atsvBlue focus:outline-none">
+                                </div>
+                            </div>
+
+                            <!-- Altersklasse / Trainingsgruppe Dropdown -->
+                            <div>
+                                <label for="trial-group" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1.5">Altersklasse / Trainingsgruppe *</label>
+                                <select id="trial-group" name="gruppe" required class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm font-semibold text-slate-800 bg-white focus:ring-2 focus:ring-atsvBlue focus:outline-none">
+                                    <option value="Weiß ich noch nicht / Beratung gewünscht">Weiß ich noch nicht / Beratung gewünscht</option>
+                                    <option value="U8">Kinderleichtathletik U8 (6–7 Jahre)</option>
+                                    <option value="U10">Kinderleichtathletik U10 (8–9 Jahre)</option>
+                                    <option value="U12">Schüler/innen U12 (10–11 Jahre)</option>
+                                    <option value="U14">Jugend U14 (12–13 Jahre)</option>
+                                    <option value="U16 / U18">Jugend U16 / U18 (14–17 Jahre)</option>
+                                    <option value="Aktive & Masters">Aktive (ab 18) &amp; Masters (ab 30)</option>
+                                    <option value="Laufgruppe">Lauf- &amp; Ausdauergruppe</option>
+                                    <option value="Sportabzeichen">Deutsches Sportabzeichen (Training &amp; Abnahme)</option>
+                                </select>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="trial-email" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1.5">E-Mail-Adresse *</label>
+                                    <input type="email" id="trial-email" name="email" required placeholder="name@beispiel.de" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-atsvBlue focus:outline-none">
+                                </div>
+                                <div>
+                                    <label for="trial-phone" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1.5">Telefon (optional)</label>
+                                    <input type="tel" id="trial-phone" name="phone" placeholder="Für kurze Rückfragen" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-atsvBlue focus:outline-none">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="trial-message" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1.5">Nachricht / Vorerfahrung (optional)</label>
+                                <textarea id="trial-message" name="message" rows="3" placeholder="Gibt es Wunschtage oder besondere Interessen (Sprint, Sprung, Wurf, Laufen)?" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-atsvBlue focus:outline-none"></textarea>
+                            </div>
+
+                            <div class="flex items-start gap-2.5 pt-1">
+                                <input type="checkbox" id="trial-privacy" required class="mt-1 rounded border-slate-300 text-atsvBlue focus:ring-atsvBlue">
+                                <label for="trial-privacy" class="text-xs text-slate-600 leading-relaxed">
+                                    Ich habe die <a href="datenschutz.html" class="text-atsvBlue font-semibold hover:underline">Datenschutzerklärung</a> zur Kenntnis genommen und bin damit einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage gespeichert werden. *
+                                </label>
+                            </div>
+
+                            <button type="submit" class="w-full bg-atsvRed hover:bg-red-700 text-white font-bold py-4 px-6 rounded-xl shadow-lg hover:shadow-red-600/25 transition flex items-center justify-center gap-2 text-sm sm:text-base">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>Probetraining unverbindlich anfragen</span>
+                            </button>
+                        </form>
+
+                        <!-- Erfolgs-Box nach Absenden -->
+                        <div id="trial-success-box" class="hidden mt-5 bg-emerald-50 border border-emerald-200 text-emerald-950 p-5 rounded-2xl text-sm space-y-1.5">
+                            <p class="font-bold flex items-center gap-2 text-base"><i class="fa-solid fa-circle-check text-emerald-600"></i> Vielen Dank für deine Anfrage!</p>
+                            <p class="text-emerald-900 leading-relaxed">Wir haben deine Daten erhalten und melden uns in Kürze per E-Mail oder Telefon mit dem Termin für dein erstes Probetraining.</p>
                         </div>
                     </div>
-                    <div class="bg-white p-6 rounded-2xl shadow-md border border-slate-200 flex items-start gap-4">
-                        <div class="w-12 h-12 rounded-xl bg-red-50 text-atsvRed flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-children"></i></div>
-                        <div>
-                            <span class="text-[11px] font-extrabold uppercase text-atsvRed">Kinder &amp; Jugend</span>
-                            <h3 class="text-lg font-bold text-slate-900">Trainerteam Nachwuchs</h3>
-                            <p class="text-xs text-slate-600 mt-1">U8 bis U20 • Björn, Nils, Christian, Clemens, Uwe &amp; Team</p>
-                            <span class="text-xs font-semibold text-slate-500 mt-2 inline-block">Sporthalle &amp; Sportplatz am Reesenbüttel</span>
+
+                    <!-- Rechte Spalte (Desktop) / Unterhalb (Mobile): Micro-Content Info-Box -->
+                    <aside class="lg:col-span-5 bg-gradient-to-br from-blue-50/90 via-white to-slate-50 rounded-3xl shadow-md border border-blue-200/80 p-6 sm:p-8 space-y-6">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-2xl bg-atsvBlue text-white flex items-center justify-center text-lg shrink-0 shadow-sm">
+                                <i class="fa-solid fa-circle-info"></i>
+                            </div>
+                            <div>
+                                <span class="text-[11px] font-extrabold uppercase tracking-wider text-atsvBlue">Einstieg leicht gemacht</span>
+                                <h3 class="text-lg sm:text-xl font-display font-black text-slate-900 leading-snug">Gut zu wissen vor dem ersten Training</h3>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-5 text-sm text-slate-700">
+                            <li class="flex items-start gap-3.5">
+                                <div class="w-9 h-9 rounded-xl bg-blue-100 text-atsvBlue flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-shirt"></i>
+                                </div>
+                                <div class="leading-relaxed">
+                                    <strong class="text-slate-900 block mb-0.5">1. Was mitbringen?</strong>
+                                    Bequeme Sportkleidung, Turnschuhe (für Halle/Platz) und eine Trinkflasche.
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3.5">
+                                <div class="w-9 h-9 rounded-xl bg-red-100 text-atsvRed flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div class="leading-relaxed">
+                                    <strong class="text-slate-900 block mb-0.5">2. Wo treffen wir uns?</strong>
+                                    Am Eingang/Geräteraum auf dem Sportplatz Am Reesenbüttel (Schimmelmannstr. 46) bzw. in der Sporthalle Reesenbüttel – unser Trainerteam empfängt euch dort.
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3.5">
+                                <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-handshake"></i>
+                                </div>
+                                <div class="leading-relaxed">
+                                    <strong class="text-slate-900 block mb-0.5">3. Wie läuft es ab?</strong>
+                                    Komplett unverbindlich und kostenlos: Einfach mitmachen, die Gruppe kennenlernen und danach in Ruhe entscheiden.
+                                </div>
+                            </li>
+                        </ul>
+
+                        <div class="pt-4 border-t border-slate-200/80 flex items-center justify-between gap-3 text-xs text-slate-600">
+                            <span>Direkter Kontakt zur Abteilungsleitung:</span>
+                            <a href="mailto:kontakt@meinatsv.de" class="font-bold text-atsvBlue hover:underline shrink-0">kontakt@meinatsv.de</a>
+                        </div>
+                    </aside>
+
+                </div>
+            </section>
+
+            <!-- SEKTION 2: DEUTSCHES SPORTABZEICHEN -->
+            <section id="sportabzeichen" class="scroll-mt-28">
+                <div class="bg-white rounded-3xl shadow-lg border border-slate-200 overflow-hidden">
+                    <div class="bg-gradient-to-r from-atsvBlueDark via-atsvBlue to-slate-900 text-white p-6 sm:p-10">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                            <div class="space-y-2 max-w-2xl">
+                                <span class="inline-flex items-center gap-1.5 bg-amber-400 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">
+                                    <i class="fa-solid fa-award"></i> Breitensport für Jung &amp; Alt
+                                </span>
+                                <h2 class="text-2xl sm:text-3xl font-display font-black">Deutsches Sportabzeichen im ATSV</h2>
+                                <p class="text-xs sm:text-sm text-blue-100 leading-relaxed">
+                                    Ob für Schule, Ausbildung, Polizei/Zoll oder als persönliche Fitness-Challenge: Unser Prüferteam begleitet dich beim Training und nimmt die Disziplinen aus Ausdauer, Kraft, Schnelligkeit und Koordination ab – auch ohne Vereinsmitgliedschaft!
+                                </p>
+                            </div>
+                            <a href="mailto:sportabzeichen@meinatsv.de" class="bg-white text-atsvBlue hover:bg-amber-400 hover:text-slate-950 font-bold text-xs sm:text-sm px-5 py-3.5 rounded-xl shadow transition inline-flex items-center gap-2 shrink-0 self-start md:self-center">
+                                <i class="fa-solid fa-envelope"></i>
+                                <span>sportabzeichen@meinatsv.de</span>
+                            </a>
                         </div>
                     </div>
-                    <div class="bg-white p-6 rounded-2xl shadow-md border border-slate-200 flex items-start gap-4">
-                        <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-person-running"></i></div>
-                        <div>
-                            <span class="text-[11px] font-extrabold uppercase text-emerald-600">Laufgruppe &amp; Masters</span>
-                            <h3 class="text-lg font-bold text-slate-900">Erwachsene &amp; Senioren</h3>
-                            <p class="text-xs text-slate-600 mt-1">Nicola Brackenwagen, Reinhard Brock &amp; Lauftreff</p>
-                            <span class="text-xs font-semibold text-slate-500 mt-2 inline-block">Einstieg für Hobbyläufer &amp; Wettkämpfer</span>
+
+                    <div class="p-6 sm:p-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/80 space-y-2">
+                            <div class="w-10 h-10 rounded-xl bg-orange-100 text-atsvOrange flex items-center justify-center text-lg">
+                                <i class="fa-regular fa-clock"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-slate-900 text-base">Training &amp; Abnahme</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                In der Freiluftsaison (Mai bis Oktober) regelmäßig auf dem <strong>Sportplatz Am Reesenbüttel</strong> (Schimmelmannstr. 46, Ahrensburg). Aktuelle Sondertermine findest du im <a href="termine.html" class="text-atsvBlue font-semibold hover:underline">Terminkalender</a>.
+                            </p>
+                        </div>
+
+                        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/80 space-y-2">
+                            <div class="w-10 h-10 rounded-xl bg-blue-100 text-atsvBlue flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-medal"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-slate-900 text-base">Für alle ab 6 Jahren</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                Kinder, Jugendliche, Erwachsene und Familien können das Abzeichen in <strong>Bronze, Silber oder Gold</strong> erwerben. Nicht-Mitglieder sind herzlich willkommen.
+                            </p>
+                        </div>
+
+                        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/80 space-y-2">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-person-swimming"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-slate-900 text-base">Schwimmnachweis</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                Für die Verleihung ist ein gültiger Schwimmnachweis erforderlich (bei Kindern/Jugendlichen einmalig gültig, bei Erwachsenen alle 5 Jahre).
+                            </p>
                         </div>
                     </div>
                 </div>
-            </div>
+            </section>
+
         </div>
     </main>
 
-    <!-- Footer -->
     <!-- Footer -->
     <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
@@ -244,7 +351,9 @@
                     <li><a href="trainingszeiten.html" class="hover:text-white transition">Trainingszeiten &amp; Gruppen</a></li>
                     <li><a href="aktuelles.html" class="hover:text-white transition">Aktuelles &amp; Wettkampfberichte</a></li>
                     <li><a href="termine.html" class="hover:text-white transition">Termine &amp; Wettkampfkalender</a></li>
-                    <li><a href="kontakt.html" class="hover:text-white transition">Sportabzeichen &amp; Probetraining</a></li>
+                    <li><a href="rekorde.html" class="hover:text-white transition">Vereinsrekorde</a></li>
+                    <li><a href="kontakt.html#probetraining" class="hover:text-white transition">Probetraining anfragen</a></li>
+                    <li><a href="kontakt.html#sportabzeichen" class="hover:text-white transition">Deutsches Sportabzeichen</a></li>
                 </ul>
             </div>
             <div>
@@ -267,15 +376,38 @@
             <span>&copy; 2026 Ahrensburger TSV von 1874 e.V. – Leichtathletik.</span>
             <div class="flex items-center gap-4">
                 <a href="impressum.html" class="hover:text-white transition">Impressum</a>
-                <a href="datenschutz.html" class="hover:text-white transition">Datenschutzerklärung</a>
+                <a href="datenschutz.html" class="hover:text-white transition">Datenschutz</a>
             </div>
         </div>
     </footer>
 
     <script src="shared.js"></script>
     <script>
+        function clearGroupPreselect() {
+            const select = document.getElementById('trial-group');
+            const banner = document.getElementById('preselect-banner');
+            if (select) select.selectedIndex = 0;
+            if (banner) banner.classList.add('hidden');
+        }
+
+        function handleTrialFormSubmit(e) {
+            e.preventDefault();
+            const form = document.getElementById('probetraining-form');
+            const successBox = document.getElementById('trial-success-box');
+            if (typeof showToast === 'function') {
+                showToast('Probetraining-Anfrage erfolgreich gesendet!', 'success');
+            }
+            if (successBox) {
+                successBox.classList.remove('hidden');
+                successBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+            if (form) form.reset();
+            clearGroupPreselect();
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
-            initPage();
+            if (typeof initPage === 'function') initPage();
+            if (typeof initProbetrainingPreselect === 'function') initProbetrainingPreselect();
         });
     </script>
 </body>

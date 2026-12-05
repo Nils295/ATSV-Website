@@ -527,6 +527,7 @@ function renderTrainingViews(categoryFilter) {
             `;
         }).join('');
     }
+    
 }
 
 function filterTraining(category, btnEl) {
