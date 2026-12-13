@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CMS Verwaltung – Ahrensburger TSV Leichtathletik</title>
+    <link rel="icon" href="atsv_logo.png">
     <meta name="robots" content="noindex, nofollow">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -47,10 +48,10 @@
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
             <div class="flex items-center gap-2 text-center sm:text-left">
                 <span class="bg-atsvRed text-white px-2 py-0.5 rounded font-bold text-[10px] uppercase tracking-wider shrink-0">ATSV 1874</span>
-                <span class="truncate">Stormarnplatz &amp; Sportplatz Am Reesenbüttel • 22926 Ahrensburg</span>
+                <span class="truncate">Sportplatz Am Reesenbüttel &amp; Sporthalle Reesenbüttel • 22926 Ahrensburg</span>
             </div>
             <div class="flex items-center gap-3 sm:gap-4 shrink-0">
-                <button onclick="toggleAdminMode()" id="admin-top-btn" class="bg-white/15 hover:bg-white/25 px-3 py-1 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 border border-white/15">
+                <button onclick="toggleAdminMode()" id="admin-top-btn" class="hidden bg-white/15 hover:bg-white/25 px-3 py-1 rounded-lg text-xs font-semibold transition items-center gap-1.5 border border-white/15">
                     <i class="fa-solid fa-lock text-amber-400" id="admin-icon"></i>
                     <span id="admin-btn-text">Redaktions- &amp; Admin-Modus</span>
                 </button>
@@ -62,7 +63,7 @@
     <header id="main-header" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200 transition-all">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 sm:h-20 flex items-center justify-between">
             <a href="index.html" class="flex items-center gap-3 group py-2">
-                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-atsvBlue via-atsvBlueDark to-atsvRed flex items-center justify-center text-white font-display font-black text-lg sm:text-xl shadow-md group-hover:scale-105 transition">ATSV</div>
+                <img src="atsv_logo.png" alt="Ahrensburger TSV Logo" class="h-11 sm:h-12 w-auto object-contain shrink-0 group-hover:scale-105 transition">
                 <div>
                     <span class="text-[10px] sm:text-xs font-extrabold tracking-widest text-atsvRed uppercase block leading-none">Ahrensburger TSV</span>
                     <span class="text-lg sm:text-xl font-display font-black text-slate-900 tracking-tight leading-tight">Leichtathletik</span>
@@ -73,6 +74,7 @@
                 <a href="trainingszeiten.html" class="nav-link px-3.5 py-2.5 rounded-xl transition text-slate-700 hover:text-atsvBlue hover:bg-slate-100" data-tab="trainingszeiten">Trainingszeiten</a>
                 <a href="aktuelles.html" class="nav-link px-3.5 py-2.5 rounded-xl transition text-slate-700 hover:text-atsvBlue hover:bg-slate-100" data-tab="aktuelles">Aktuelles &amp; Berichte</a>
                 <a href="termine.html" class="nav-link px-3.5 py-2.5 rounded-xl transition text-slate-700 hover:text-atsvBlue hover:bg-slate-100" data-tab="termine">Termine &amp; Kalender</a>
+                <a href="rekorde.html" class="nav-link px-3.5 py-2.5 rounded-xl transition text-slate-700 hover:text-atsvBlue hover:bg-slate-100" data-tab="rekorde">Vereinsrekorde</a>
                 <a href="kontakt.html" class="nav-link px-3.5 py-2.5 rounded-xl transition text-slate-700 hover:text-atsvBlue hover:bg-slate-100" data-tab="kontakt">Sportabzeichen &amp; Kontakt</a>
                 <a href="admin.html" id="nav-admin-tab" class="hidden px-3.5 py-2.5 rounded-xl text-slate-900 bg-amber-300 hover:bg-amber-400 transition items-center gap-1.5 font-bold shadow-sm" data-tab="admin"><i class="fa-solid fa-sliders"></i> CMS Verwaltung</a>
             </nav>
@@ -88,14 +90,16 @@
     <aside id="mobile-drawer" class="fixed top-0 right-0 bottom-0 w-80 max-w-[85vw] bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col justify-between">
         <div>
             <div class="p-5 border-b border-slate-100 flex items-center justify-between bg-atsvBlueDark text-white">
-                <div class="flex items-center gap-2.5"><div class="w-9 h-9 rounded-lg bg-atsvRed flex items-center justify-center font-display font-black text-sm">ATSV</div><div><span class="text-[10px] uppercase tracking-widest text-red-300 block font-bold">Admin</span><span class="font-display font-bold text-base">CMS Verwaltung</span></div></div>
+                <div class="flex items-center gap-2.5"><img src="atsv_logo.png" alt="Ahrensburger TSV Logo" class="h-9 w-auto object-contain bg-white rounded-lg p-1 shrink-0"><div><span class="text-[10px] uppercase tracking-widest text-red-300 block font-bold">Admin</span><span class="font-display font-bold text-base">CMS Verwaltung</span></div></div>
                 <button onclick="toggleMobileDrawer()" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
             <nav class="p-4 space-y-1.5 font-semibold text-base">
                 <a href="index.html" class="w-full text-left px-4 py-3.5 rounded-xl text-slate-800 hover:bg-blue-50 hover:text-atsvBlue transition flex items-center gap-3"><i class="fa-solid fa-house w-5 text-atsvBlue"></i> Startseite</a>
                 <a href="trainingszeiten.html" class="w-full text-left px-4 py-3.5 rounded-xl text-slate-800 hover:bg-blue-50 hover:text-atsvBlue transition flex items-center gap-3"><i class="fa-solid fa-stopwatch w-5 text-atsvRed"></i> Trainingszeiten</a>
-                <a href="aktuelles.html" class="w-full text-left px-4 py-3.5 rounded-xl text-slate-800 hover:bg-blue-50 hover:text-atsvBlue transition flex items-center gap-3"><i class="fa-solid fa-newspaper w-5 text-atsvBlue"></i> Aktuelles</a>
-                <a href="termine.html" class="w-full text-left px-4 py-3.5 rounded-xl text-slate-800 hover:bg-blue-50 hover:text-atsvBlue transition flex items-center gap-3"><i class="fa-solid fa-calendar-days w-5 text-emerald-600"></i> Termine</a>
+                <a href="aktuelles.html" class="w-full text-left px-4 py-3.5 rounded-xl text-slate-800 hover:bg-blue-50 hover:text-atsvBlue transition flex items-center gap-3"><i class="fa-solid fa-newspaper w-5 text-atsvBlue"></i> Aktuelles &amp; Berichte</a>
+                <a href="termine.html" class="w-full text-left px-4 py-3.5 rounded-xl text-slate-800 hover:bg-blue-50 hover:text-atsvBlue transition flex items-center gap-3"><i class="fa-solid fa-calendar-days w-5 text-emerald-600"></i> Termine &amp; Kalender</a>
+                <a href="rekorde.html" class="w-full text-left px-4 py-3.5 rounded-xl text-slate-800 hover:bg-blue-50 hover:text-atsvBlue transition flex items-center gap-3"><i class="fa-solid fa-trophy w-5 text-amber-500"></i> Vereinsrekorde</a>
+                <a href="kontakt.html" class="w-full text-left px-4 py-3.5 rounded-xl text-slate-800 hover:bg-blue-50 hover:text-atsvBlue transition flex items-center gap-3"><i class="fa-solid fa-award w-5 text-orange-500"></i> Sportabzeichen &amp; Kontakt</a>
                 <a href="admin.html" id="mobile-admin-tab" class="hidden w-full text-left px-4 py-3.5 rounded-xl text-slate-900 bg-amber-300 font-bold transition flex items-center gap-3 mt-2"><i class="fa-solid fa-sliders w-5"></i> CMS Verwaltung</a>
             </nav>
         </div>

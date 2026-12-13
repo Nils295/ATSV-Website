@@ -5,6 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ahrensburger TSV – Leichtathletik</title>
     <meta name="description" content="Ahrensburger TSV Leichtathletik – Training für Kinder, Jugendliche, Aktive und Masters in Ahrensburg. Trainingszeiten, Wettkampftermine und Sportabzeichen.">
+    <link rel="icon" href="atsv_logo.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Ahrensburger TSV Leichtathletik">
+    <meta property="og:title" content="Ahrensburger TSV – Leichtathletik">
+    <meta property="og:description" content="Ahrensburger TSV Leichtathletik – Training für Kinder, Jugendliche, Aktive und Masters in Ahrensburg. Trainingszeiten, Wettkampftermine und Sportabzeichen.">
+    <meta property="og:url" content="https://meinatsv.de/index.html">
+    <meta property="og:image" content="https://meinatsv.de/atsv_logo.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -60,11 +67,11 @@
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
             <div class="flex items-center gap-2 text-center sm:text-left">
                 <span class="bg-atsvRed text-white px-2 py-0.5 rounded font-bold text-[10px] uppercase tracking-wider shrink-0">ATSV 1874</span>
-                <span class="truncate">Sportplatz Am Reesenbüttel • 22926 Ahrensburg</span>
+                <span class="truncate">Sportplatz Am Reesenbüttel &amp; Sporthalle Reesenbüttel • 22926 Ahrensburg</span>
             </div>
             <div class="flex items-center gap-3 sm:gap-4 shrink-0">
                 <a href="kontakt.html" class="hover:text-amber-300 transition hidden md:inline-flex items-center gap-1"><i class="fa-solid fa-envelope"></i> kontakt@meinatsv.de</a>
-                <button onclick="toggleAdminMode()" id="admin-top-btn" class="bg-white/15 hover:bg-white/25 px-3 py-1 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 border border-white/15">
+                <button onclick="toggleAdminMode()" id="admin-top-btn" class="hidden bg-white/15 hover:bg-white/25 px-3 py-1 rounded-lg text-xs font-semibold transition items-center gap-1.5 border border-white/15">
                     <i class="fa-solid fa-lock text-amber-400" id="admin-icon"></i>
                     <span id="admin-btn-text">Redaktions- &amp; Admin-Modus</span>
                 </button>
@@ -87,7 +94,8 @@
                 <a href="trainingszeiten.html" class="nav-link px-3.5 py-2.5 rounded-xl transition text-slate-700 hover:text-atsvBlue hover:bg-slate-100" data-tab="trainingszeiten">Trainingszeiten</a>
                 <a href="aktuelles.html" class="nav-link px-3.5 py-2.5 rounded-xl transition text-slate-700 hover:text-atsvBlue hover:bg-slate-100" data-tab="aktuelles">Aktuelles &amp; Berichte</a>
                 <a href="termine.html" class="nav-link px-3.5 py-2.5 rounded-xl transition text-slate-700 hover:text-atsvBlue hover:bg-slate-100" data-tab="termine">Termine &amp; Kalender</a>
-                <a href="kontakt.html#sportabzeichen" class="nav-link px-3.5 py-2.5 rounded-xl transition text-slate-700 hover:text-atsvBlue hover:bg-slate-100" data-tab="kontakt">Sportabzeichen &amp; Kontakt</a>
+                <a href="rekorde.html" class="nav-link px-3.5 py-2.5 rounded-xl transition text-slate-700 hover:text-atsvBlue hover:bg-slate-100" data-tab="rekorde">Vereinsrekorde</a>
+                <a href="kontakt.html" class="nav-link px-3.5 py-2.5 rounded-xl transition text-slate-700 hover:text-atsvBlue hover:bg-slate-100" data-tab="kontakt">Sportabzeichen &amp; Kontakt</a>
                 <a href="admin.html" id="nav-admin-tab" class="hidden px-3.5 py-2.5 rounded-xl text-slate-900 bg-amber-300 hover:bg-amber-400 transition items-center gap-1.5 font-bold shadow-sm" data-tab="admin"><i class="fa-solid fa-sliders"></i> CMS Verwaltung</a>
             </nav>
             <div class="flex items-center gap-2 sm:gap-3">
@@ -113,13 +121,14 @@
                 <a href="trainingszeiten.html" class="w-full text-left px-4 py-3.5 rounded-xl text-slate-800 hover:bg-blue-50 hover:text-atsvBlue transition flex items-center gap-3"><i class="fa-solid fa-stopwatch w-5 text-atsvRed"></i> Trainingszeiten</a>
                 <a href="aktuelles.html" class="w-full text-left px-4 py-3.5 rounded-xl text-slate-800 hover:bg-blue-50 hover:text-atsvBlue transition flex items-center gap-3"><i class="fa-solid fa-newspaper w-5 text-atsvBlue"></i> Aktuelles &amp; Berichte</a>
                 <a href="termine.html" class="w-full text-left px-4 py-3.5 rounded-xl text-slate-800 hover:bg-blue-50 hover:text-atsvBlue transition flex items-center gap-3"><i class="fa-solid fa-calendar-days w-5 text-emerald-600"></i> Termine &amp; Kalender</a>
+                <a href="rekorde.html" class="w-full text-left px-4 py-3.5 rounded-xl text-slate-800 hover:bg-blue-50 hover:text-atsvBlue transition flex items-center gap-3"><i class="fa-solid fa-trophy w-5 text-amber-500"></i> Vereinsrekorde</a>
                 <a href="kontakt.html" class="w-full text-left px-4 py-3.5 rounded-xl text-slate-800 hover:bg-blue-50 hover:text-atsvBlue transition flex items-center gap-3"><i class="fa-solid fa-award w-5 text-orange-500"></i> Sportabzeichen &amp; Kontakt</a>
                 <a href="admin.html" id="mobile-admin-tab" class="hidden w-full text-left px-4 py-3.5 rounded-xl text-slate-900 bg-amber-300 font-bold transition flex items-center gap-3 mt-2"><i class="fa-solid fa-sliders w-5"></i> CMS Verwaltung</a>
             </nav>
         </div>
         <div class="p-5 border-t border-slate-100 bg-slate-50 space-y-3">
             <a href="kontakt.html" class="w-full bg-atsvRed text-white font-bold py-3.5 rounded-xl shadow text-sm flex items-center justify-center gap-2"><i class="fa-solid fa-paper-plane"></i> Probetraining anfragen</a>
-            <button onclick="toggleAdminMode()" class="w-full bg-slate-200 text-slate-800 font-semibold py-2.5 rounded-xl text-xs flex items-center justify-center gap-2"><i class="fa-solid fa-lock"></i> Admin-Modus umschalten</button>
+            <button onclick="toggleAdminMode()" id="mobile-admin-btn" class="hidden w-full bg-slate-200 text-slate-800 font-semibold py-2.5 rounded-xl text-xs items-center justify-center gap-2"><i class="fa-solid fa-lock"></i> Admin-Modus umschalten</button>
         </div>
     </aside>
 
@@ -259,7 +268,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
             <div class="space-y-4">
                 <div class="flex items-center gap-3">
-                    <img src="atsv-logo.png" alt="Ahrensburger TSV Logo" class="h-10 w-auto object-contain bg-white rounded-xl p-1 shrink-0">
+                    <img src="atsv_logo.png" alt="Ahrensburger TSV Logo" class="h-10 w-auto object-contain bg-white rounded-xl p-1 shrink-0">
                     <div><span class="text-white font-display font-bold text-base block leading-none">Ahrensburger TSV</span><span class="text-xs text-red-400 font-semibold">Abteilung Leichtathletik</span></div>
                 </div>
                 <p class="text-xs text-slate-400 leading-relaxed">Tradition, Teamgeist und moderne Leichtathletik im Ahrensburger TSV von 1874 e.V. – für Kinder, Jugendliche, Aktive und Masters.</p>
@@ -271,7 +280,10 @@
                     <li><a href="trainingszeiten.html" class="hover:text-white transition">Trainingszeiten &amp; Gruppen</a></li>
                     <li><a href="aktuelles.html" class="hover:text-white transition">Aktuelles &amp; Wettkampfberichte</a></li>
                     <li><a href="termine.html" class="hover:text-white transition">Termine &amp; Wettkampfkalender</a></li>
-                    <li><a href="kontakt.html" class="hover:text-white transition">Sportabzeichen &amp; Probetraining</a></li>
+                    <li><a href="rekorde.html" class="hover:text-white transition">Vereinsrekorde</a></li>
+                    <li><a href="kontakt.html" class="hover:text-white transition">Sportabzeichen &amp; Kontakt</a></li>
+                    <li><a href="kontakt.html#probetraining" class="hover:text-white transition">Probetraining anfragen</a></li>
+                    <li><a href="kontakt.html#sportabzeichen" class="hover:text-white transition">Deutsches Sportabzeichen</a></li>
                 </ul>
             </div>
             <div>
@@ -287,7 +299,7 @@
                     <li><a href="impressum.html" class="hover:text-white transition">Impressum</a></li>
                     <li><a href="datenschutz.html" class="hover:text-white transition">Datenschutzerklärung</a></li>
                 </ul>
-                <button onclick="toggleAdminMode()" class="bg-white/10 hover:bg-white/20 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition border border-white/15 flex items-center gap-2"><i class="fa-solid fa-lock text-amber-400"></i> Redaktions- &amp; Admin-Modus</button>
+                <button onclick="toggleAdminMode()" id="footer-admin-btn" class="hidden bg-white/10 hover:bg-white/20 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition border border-white/15 items-center gap-2"><i class="fa-solid fa-lock text-amber-400"></i> Redaktions- &amp; Admin-Modus</button>
             </div>
         </div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 border-t border-slate-900 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-slate-500">
@@ -309,5 +321,22 @@
             setupHeroDragAndDrop();
         });
     </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SportsClub",
+  "name": "Ahrensburger TSV – Abteilung Leichtathletik",
+  "sport": "Track and Field",
+  "url": "https://meinatsv.de/",
+  "email": "kontakt@meinatsv.de",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Schimmelmannstr. 46",
+    "addressLocality": "Ahrensburg",
+    "postalCode": "22926",
+    "addressCountry": "DE"
+  }
+}
+</script>
 </body>
 </html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 – Seite nicht gefunden | Ahrensburger TSV Leichtathletik</title>
+    <link rel="icon" href="atsv_logo.png">
+    <meta name="robots" content="noindex, nofollow">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { atsvBlue:'#004B93', atsvBlueDark:'#003366', atsvRed:'#E63946', atsvOrange:'#F97316', atsvDark:'#0F172A' }, fontFamily:{ sans:['Inter','sans-serif'], display:['Montserrat','sans-serif'] } } }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .font-display { font-family: 'Montserrat', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+    <!-- Top Info Bar -->
+    <div class="bg-atsvBlueDark text-white text-xs py-2 px-4 border-b border-white/10">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex items-center gap-2 text-center sm:text-left">
+                <span class="bg-atsvRed text-white px-2 py-0.5 rounded font-bold text-[10px] uppercase tracking-wider shrink-0">ATSV 1874</span>
+                <span class="truncate">Sportplatz Am Reesenbüttel &amp; Sporthalle Reesenbüttel • 22926 Ahrensburg</span>
+            </div>
+            <div class="flex items-center gap-4 shrink-0">
+                <a href="kontakt.html#probetraining" class="hover:text-amber-300 transition hidden md:inline-flex items-center gap-1">
+                    <i class="fa-solid fa-envelope"></i> kontakt@meinatsv.de
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="main-header" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 sm:h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3 group py-2">
+                <img src="atsv_logo.png" alt="Ahrensburger TSV Logo" class="h-11 sm:h-12 w-auto object-contain shrink-0 group-hover:scale-105 transition">
+                <div>
+                    <span class="text-[10px] sm:text-xs font-extrabold tracking-widest text-atsvRed uppercase block leading-none">Ahrensburger TSV</span>
+                    <span class="text-lg sm:text-xl font-display font-black text-slate-900 tracking-tight leading-tight">Leichtathletik</span>
+                </div>
+            </a>
+            <nav class="hidden lg:flex items-center gap-1 xl:gap-2 font-semibold text-sm">
+                <a href="index.html" class="nav-link px-3.5 py-2.5 rounded-xl transition text-slate-700 hover:text-atsvBlue hover:bg-slate-100" data-tab="home">Startseite</a>
+                <a href="trainingszeiten.html" class="nav-link px-3.5 py-2.5 rounded-xl transition text-slate-700 hover:text-atsvBlue hover:bg-slate-100" data-tab="trainingszeiten">Trainingszeiten</a>
+                <a href="aktuelles.html" class="nav-link px-3.5 py-2.5 rounded-xl transition text-slate-700 hover:text-atsvBlue hover:bg-slate-100" data-tab="aktuelles">Aktuelles &amp; Berichte</a>
+                <a href="termine.html" class="nav-link px-3.5 py-2.5 rounded-xl transition text-slate-700 hover:text-atsvBlue hover:bg-slate-100" data-tab="termine">Termine &amp; Kalender</a>
+                <a href="rekorde.html" class="nav-link px-3.5 py-2.5 rounded-xl transition text-slate-700 hover:text-atsvBlue hover:bg-slate-100" data-tab="rekorde">Vereinsrekorde</a>
+                <a href="kontakt.html" class="nav-link px-3.5 py-2.5 rounded-xl transition text-slate-700 hover:text-atsvBlue hover:bg-slate-100" data-tab="kontakt">Sportabzeichen &amp; Kontakt</a>
+            </nav>
+            <div class="flex items-center gap-2 sm:gap-3">
+                <a href="kontakt.html#probetraining" class="hidden sm:inline-flex lg:hidden xl:inline-flex bg-atsvRed hover:bg-red-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition items-center gap-1.5">
+                    <i class="fa-solid fa-person-running"></i> Probetraining
+                </a>
+                <button onclick="toggleMobileDrawer()" aria-label="Menü öffnen" class="lg:hidden p-3 rounded-xl text-slate-800 bg-slate-100 hover:bg-slate-200 transition">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer-backdrop" onclick="toggleMobileDrawer()" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-50 hidden"></div>
+    <aside id="mobile-drawer" class="fixed top-0 right-0 bottom-0 w-80 max-w-[85vw] bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col justify-between">
+        <div>
+            <div class="p-5 border-b border-slate-100 flex items-center justify-between bg-atsvBlueDark text-white">
+                <div class="flex items-center gap-2.5">
+                    <img src="atsv_logo.png" alt="Ahrensburger TSV Logo" class="h-9 w-auto object-contain bg-white rounded-lg p-1 shrink-0">
+                    <div>
+                        <span class="text-[10px] uppercase tracking-widest text-red-300 block font-bold">Navigation</span>
+                        <span class="font-display font-bold text-base">Leichtathletik</span>
+                    </div>
+                </div>
+                <button onclick="toggleMobileDrawer()" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <nav class="p-4 space-y-1.5 font-semibold text-base">
+                <a href="index.html" class="w-full text-left px-4 py-3.5 rounded-xl text-slate-800 hover:bg-blue-50 hover:text-atsvBlue transition flex items-center gap-3"><i class="fa-solid fa-house w-5 text-atsvBlue"></i> Startseite</a>
+                <a href="trainingszeiten.html" class="w-full text-left px-4 py-3.5 rounded-xl text-slate-800 hover:bg-blue-50 hover:text-atsvBlue transition flex items-center gap-3"><i class="fa-solid fa-stopwatch w-5 text-atsvRed"></i> Trainingszeiten</a>
+                <a href="aktuelles.html" class="w-full text-left px-4 py-3.5 rounded-xl text-slate-800 hover:bg-blue-50 hover:text-atsvBlue transition flex items-center gap-3"><i class="fa-solid fa-newspaper w-5 text-atsvBlue"></i> Aktuelles &amp; Berichte</a>
+                <a href="termine.html" class="w-full text-left px-4 py-3.5 rounded-xl text-slate-800 hover:bg-blue-50 hover:text-atsvBlue transition flex items-center gap-3"><i class="fa-solid fa-calendar-days w-5 text-emerald-600"></i> Termine &amp; Kalender</a>
+                <a href="rekorde.html" class="w-full text-left px-4 py-3.5 rounded-xl text-slate-800 hover:bg-blue-50 hover:text-atsvBlue transition flex items-center gap-3"><i class="fa-solid fa-trophy w-5 text-amber-500"></i> Vereinsrekorde</a>
+                <a href="kontakt.html" class="w-full text-left px-4 py-3.5 rounded-xl text-slate-800 hover:bg-blue-50 hover:text-atsvBlue transition flex items-center gap-3"><i class="fa-solid fa-award w-5 text-orange-500"></i> Sportabzeichen &amp; Kontakt</a>
+            </nav>
+        </div>
+        <div class="p-5 border-t border-slate-100 bg-slate-50">
+            <a href="kontakt.html#probetraining" class="w-full bg-atsvRed text-white font-bold py-3.5 rounded-xl shadow text-sm flex items-center justify-center gap-2">
+                <i class="fa-solid fa-paper-plane"></i> Probetraining anfragen
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main 404 Content -->
+    <main class="flex-grow flex items-center py-12 sm:py-20">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-center space-y-8">
+
+            <!-- 404 Badge & Illustration -->
+            <div class="space-y-4">
+                <div class="inline-flex items-center gap-2 bg-red-50 text-atsvRed border border-red-200 px-4 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider">
+                    <i class="fa-solid fa-flag-checkered"></i> Fehler 404 • Fehlstart
+                </div>
+
+                <div class="relative inline-block">
+                    <span class="text-7xl sm:text-9xl font-display font-black tracking-tighter bg-gradient-to-r from-atsvBlueDark via-atsvBlue to-atsvRed bg-clip-text text-transparent select-none">
+                        404
+                    </span>
+                </div>
+
+                <h1 class="text-2xl sm:text-4xl font-display font-black text-slate-900">
+                    Diese Seite hat die Tartanbahn verlassen.
+                </h1>
+                <p class="text-slate-600 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+                    Der aufgerufene Link existiert leider nicht mehr oder wurde verschoben. Kein Problem – über die Schnellwahl findest du direkt wieder zurück ins Rennen.
+                </p>
+            </div>
+
+            <!-- Haupt-Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+                <a href="index.html" class="w-full sm:w-auto justify-center bg-atsvBlue hover:bg-atsvBlueDark text-white font-bold px-7 py-3.5 rounded-xl shadow-md transition inline-flex items-center gap-2 text-sm sm:text-base">
+                    <i class="fa-solid fa-house"></i> Zurück zur Startseite
+                </a>
+                <a href="trainingszeiten.html" class="w-full sm:w-auto justify-center bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 font-bold px-7 py-3.5 rounded-xl shadow-sm transition inline-flex items-center gap-2 text-sm sm:text-base">
+                    <i class="fa-solid fa-stopwatch text-atsvRed"></i> Zu den Trainingszeiten
+                </a>
+            </div>
+
+            <!-- Hilfreiche Direkt-Links -->
+            <div class="pt-6 border-t border-slate-200/80">
+                <p class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-4">Beliebte Bereiche auf einen Blick</p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
+                    <a href="kontakt.html#probetraining" class="bg-white p-5 rounded-2xl border border-slate-200 hover:border-atsvRed shadow-sm hover:shadow-md transition group">
+                        <div class="w-9 h-9 rounded-xl bg-red-50 text-atsvRed flex items-center justify-center mb-3 group-hover:scale-105 transition">
+                            <i class="fa-solid fa-person-running"></i>
+                        </div>
+                        <h2 class="font-display font-bold text-slate-900 text-sm group-hover:text-atsvRed transition">Probetraining anfragen</h2>
+                        <p class="text-xs text-slate-500 mt-1">Unverbindlich reinschnuppern in allen Altersklassen.</p>
+                    </a>
+
+                    <a href="termine.html" class="bg-white p-5 rounded-2xl border border-slate-200 hover:border-atsvBlue shadow-sm hover:shadow-md transition group">
+                        <div class="w-9 h-9 rounded-xl bg-blue-50 text-atsvBlue flex items-center justify-center mb-3 group-hover:scale-105 transition">
+                            <i class="fa-solid fa-calendar-days"></i>
+                        </div>
+                        <h2 class="font-display font-bold text-slate-900 text-sm group-hover:text-atsvBlue transition">Termine &amp; Wettkämpfe</h2>
+                        <p class="text-xs text-slate-500 mt-1">Alle kommenden Vereinsfeste, Läufe &amp; Meisterschaften.</p>
+                    </a>
+
+                    <a href="kontakt.html#sportabzeichen" class="bg-white p-5 rounded-2xl border border-slate-200 hover:border-atsvOrange shadow-sm hover:shadow-md transition group">
+                        <div class="w-9 h-9 rounded-xl bg-orange-50 text-atsvOrange flex items-center justify-center mb-3 group-hover:scale-105 transition">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <h2 class="font-display font-bold text-slate-900 text-sm group-hover:text-atsvOrange transition">Deutsches Sportabzeichen</h2>
+                        <p class="text-xs text-slate-500 mt-1">Trainingszeiten, Abnahme &amp; Infos für Jung und Alt.</p>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+            <div class="space-y-4">
+                <div class="flex items-center gap-3">
+                    <img src="atsv_logo.png" alt="Ahrensburger TSV Logo" class="h-10 w-auto object-contain bg-white rounded-xl p-1 shrink-0">
+                    <div>
+                        <span class="text-white font-display font-bold text-base block leading-none">Ahrensburger TSV</span>
+                        <span class="text-xs text-red-400 font-semibold">Abteilung Leichtathletik</span>
+                    </div>
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed">Tradition, Teamgeist und moderne Leichtathletik im Ahrensburger TSV von 1874 e.V. – für Kinder, Jugendliche, Aktive und Masters.</p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold text-xs mb-4 uppercase tracking-wider">Schnellzugriff</h4>
+                <ul class="space-y-2.5 text-xs font-medium">
+                    <li><a href="index.html" class="hover:text-white transition">Startseite</a></li>
+                    <li><a href="trainingszeiten.html" class="hover:text-white transition">Trainingszeiten &amp; Gruppen</a></li>
+                    <li><a href="aktuelles.html" class="hover:text-white transition">Aktuelles &amp; Wettkampfberichte</a></li>
+                    <li><a href="termine.html" class="hover:text-white transition">Termine &amp; Wettkampfkalender</a></li>
+                    <li><a href="rekorde.html" class="hover:text-white transition">Vereinsrekorde</a></li>
+                    <li><a href="kontakt.html" class="hover:text-white transition">Sportabzeichen &amp; Kontakt</a></li>
+                    <li><a href="kontakt.html#probetraining" class="hover:text-white transition">Probetraining anfragen</a></li>
+                    <li><a href="kontakt.html#sportabzeichen" class="hover:text-white transition">Deutsches Sportabzeichen</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold text-xs mb-4 uppercase tracking-wider">Sportstätten in Ahrensburg</h4>
+                <ul class="space-y-2.5 text-xs text-slate-400">
+                    <li><strong class="text-slate-200">Sportplatz Am Reesenbüttel</strong><br>Schimmelmannstr. 46, 22926 Ahrensburg</li>
+                    <li><strong class="text-slate-200">Sporthalle Reesenbüttel</strong></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold text-xs mb-4 uppercase tracking-wider">Rechtliches</h4>
+                <ul class="space-y-2 text-xs font-medium">
+                    <li><a href="impressum.html" class="hover:text-white transition">Impressum</a></li>
+                    <li><a href="datenschutz.html" class="hover:text-white transition">Datenschutzerklärung</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 border-t border-slate-900 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-slate-500">
+            <span>&copy; 2026 Ahrensburger TSV von 1874 e.V. – Leichtathletik.</span>
+            <div class="flex items-center gap-4">
+                <a href="impressum.html" class="hover:text-white transition">Impressum</a>
+                <a href="datenschutz.html" class="hover:text-white transition">Datenschutz</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="shared.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof initPage === 'function') initPage();
+        });
+    </script>
+</body>
+</html>

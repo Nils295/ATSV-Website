@@ -1,0 +1,91 @@
+# ==============================================================================
+# ATSV Leichtathletik (meinatsv.de) – Apache Server-Konfiguration (.htaccess)
+# Kompatibel mit netcup, Hetzner, All-Inkl und Strato (Apache 2.4)
+# ==============================================================================
+
+# 1. Standard-Startseite & Zeichensatz
+DirectoryIndex index.html index.php
+AddDefaultCharset UTF-8
+
+# 2. Eigene 404-Fehlerseite
+# Hinweis: Falls die Website in einem Unterordner liegt (z. B. /leichtathletik/),
+# den Pfad entsprechend auf /leichtathletik/404.html anpassen.
+ErrorDocument 404 /404.html
+
+# 3. Verzeichnis-Browsing deaktivieren (schützt /uploads/ und /api/)
+Options -Indexes
+
+# 4. Automatische HTTPS-Weiterleitung (http:// -> https://)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Prüft sowohl direkte HTTPS-Verbindungen als auch Reverse-Proxies (netcup/Hetzner/Strato)
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# 5. Schutz sensibler Dateien (.htaccess, .env, SQL-Backups, Git)
+<FilesMatch "(^\.|wp-config\.php|config\.php|\.sql$|\.bak$|\.log$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+</FilesMatch>
+
+# 6. Sicherheits-Header
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# 7. GZIP-Komprimierung für schnelle Ladezeiten (HTML, CSS, JS, SVG)
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/plain
+    AddOutputFilterByType DEFLATE text/html
+    AddOutputFilterByType DEFLATE text/xml
+    AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE application/xml
+    AddOutputFilterByType DEFLATE application/xhtml+xml
+    AddOutputFilterByType DEFLATE application/javascript
+    AddOutputFilterByType DEFLATE application/x-javascript
+    AddOutputFilterByType DEFLATE application/json
+    AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+# 8. Browser-Caching (schnelleres Laden von Bildern & Logo, frische HTML-Seiten)
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresDefault "access plus 1 week"
+
+    # HTML-Seiten nicht dauerhaft cachen, damit News & Termine sofort aktuell sind
+    ExpiresByType text/html "access plus 0 seconds"
+
+    # Bilder, Vereinslogo, Icons & Schriftarten lange im Browser-Cache halten
+    ExpiresByType image/jpeg "access plus 6 months"
+    ExpiresByType image/jpg "access plus 6 months"
+    ExpiresByType image/png "access plus 6 months"
+    ExpiresByType image/webp "access plus 6 months"
+    ExpiresByType image/gif "access plus 6 months"
+    ExpiresByType image/svg+xml "access plus 6 months"
+    ExpiresByType image/x-icon "access plus 1 year"
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType font/woff "access plus 1 year"
+
+    # CSS & JavaScript (shared.js) moderat cachen
+    ExpiresByType text/css "access plus 1 week"
+    ExpiresByType application/javascript "access plus 1 week"
+</IfModule>
+
+<IfModule mod_headers.c>
+    <FilesMatch "\.(html|htm)$">
+        Header set Cache-Control "no-cache, must-revalidate"
+    </FilesMatch>
+    <FilesMatch "\.(jpg|jpeg|png|webp|gif|svg|ico|woff2|woff)$">
+        Header set Cache-Control "public, max-age=15552000"
+    </FilesMatch>
+</IfModule>
+
+# 9. 301-Weiterleitungen für alte URLs
+# Redirect 301 /alter-pfad.html https://meinatsv.de/trainingszeiten.html
+# Redirect 301 /alte-termine.html https://meinatsv.de/termine.html

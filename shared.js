@@ -87,6 +87,7 @@ let showPastEvents = false;
 function initPage() {
     highlightActiveNav();
     applyAdminUIState();
+    initMobileStickyCTA();
 }
 
 function highlightActiveNav() {
@@ -114,14 +115,26 @@ function highlightActiveNav() {
 }
 
 function applyAdminUIState() {
-    const quickToolbar = document.getElementById('admin-quick-toolbar');
-    const mainHeader   = document.getElementById('main-header');
-    const navAdminTab  = document.getElementById('nav-admin-tab');
+    const quickToolbar   = document.getElementById('admin-quick-toolbar');
+    const mainHeader     = document.getElementById('main-header');
+    const navAdminTab    = document.getElementById('nav-admin-tab');
     const mobileAdminTab = document.getElementById('mobile-admin-tab');
-    const adminTopBtn  = document.getElementById('admin-top-btn');
-    const adminIcon    = document.getElementById('admin-icon');
-    const adminBtnText = document.getElementById('admin-btn-text');
-    const heroAdminBtn = document.getElementById('hero-admin-edit-btn');
+    const adminTopBtn    = document.getElementById('admin-top-btn');
+    const mobileAdminBtn = document.getElementById('mobile-admin-btn') || document.querySelector('#mobile-drawer button[onclick="toggleAdminMode()"]');
+    const footerAdminBtn = document.getElementById('footer-admin-btn') || document.querySelector('footer button[onclick="toggleAdminMode()"]');
+    const adminIcon      = document.getElementById('admin-icon');
+    const adminBtnText   = document.getElementById('admin-btn-text');
+    const heroAdminBtn   = document.getElementById('hero-admin-edit-btn');
+
+    const showAdminControls = isAdminMode === true || new URLSearchParams(window.location.search).get('admin') === '1';
+    if (showAdminControls) {
+        adminTopBtn?.classList.remove('hidden');
+        adminTopBtn?.classList.add('flex');
+        mobileAdminBtn?.classList.remove('hidden');
+        mobileAdminBtn?.classList.add('flex');
+        footerAdminBtn?.classList.remove('hidden');
+        footerAdminBtn?.classList.add('flex');
+    }
 
     if (isAdminMode) {
         quickToolbar?.classList.remove('hidden');
@@ -263,7 +276,15 @@ function renderHeroSlider() {
 
     const titleEl    = document.getElementById('hero-main-title');
     const subtitleEl = document.getElementById('hero-main-subtitle');
-    if (titleEl    && currentSlide) titleEl.textContent    = currentSlide.title;
+    if (titleEl && currentSlide) {
+        const suffix = 'Gemeinsam im ATSV.';
+        if (currentHeroIndex === 0 && currentSlide.title.endsWith(suffix)) {
+            const prefix = currentSlide.title.slice(0, -suffix.length);
+            titleEl.innerHTML = `${prefix}<span class="text-amber-400">${suffix}</span>`;
+        } else {
+            titleEl.textContent = currentSlide.title;
+        }
+    }
     if (subtitleEl && currentSlide) subtitleEl.textContent = currentSlide.subtitle;
 
     if (dotsContainer) {
@@ -517,22 +538,26 @@ function renderTrainingViews(categoryFilter) {
         mobileCards.innerHTML = filtered.map(t => {
             const realIndex = training.indexOf(t);
             return `
-                <div class="pt-2 border-t border-slate-100 space-y-1.5 text-xs text-slate-700">
-                        <p><strong class="text-atsvBlue"><i class="fa-regular fa-calendar w-4"></i> ${t.day}:</strong> ${t.time}</p>
-                        <p><i class="fa-solid fa-location-dot text-red-500 w-4"></i> ${t.location}</p>
-                        <p><i class="fa-solid fa-user-check text-emerald-600 w-4"></i> Trainer/in: ${t.trainer}</p>
+                <div class="bg-white p-5 rounded-2xl shadow-md border border-slate-200 flex flex-col justify-between space-y-3">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-1.5">
+                            <span class="inline-block bg-blue-50 text-atsvBlue border border-blue-200 text-[11px] font-bold px-2.5 py-0.5 rounded-full">${t.category}</span>
+                            <span class="text-xs font-semibold text-slate-500">${t.year}</span>
+                        </div>
+                        <h3 class="text-base font-extrabold text-slate-900 leading-snug">${t.group}</h3>
                     </div>
                     <div class="pt-2 border-t border-slate-100 space-y-1.5 text-xs text-slate-700">
                         <p><strong class="text-atsvBlue"><i class="fa-regular fa-calendar w-4"></i> ${t.day}:</strong> ${t.time}</p>
                         <p><i class="fa-solid fa-location-dot text-red-500 w-4"></i> ${t.location}</p>
                         <p><i class="fa-solid fa-user-check text-emerald-600 w-4"></i> Trainer/in: ${t.trainer}</p>
                     </div>
-                    <div class="pt-3 border-t border-slate-100">
+                    <div class="pt-3 border-t border-slate-100 flex flex-col gap-2">
                         <a href="kontakt.html?gruppe=${encodeURIComponent(t.group)}#probetraining"
                            class="w-full inline-flex items-center justify-center gap-2 bg-blue-50 hover:bg-atsvBlue text-atsvBlue hover:text-white font-bold text-xs px-4 py-2.5 rounded-xl border border-blue-200 hover:border-atsvBlue transition">
                             <i class="fa-solid fa-person-running"></i>
                             <span>Probetraining für diese Gruppe anfragen</span>
                         </a>
+                        ${isAdminMode ? `<button onclick="openQuickTrainingModal(${realIndex})" class="w-full bg-amber-300 hover:bg-amber-400 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs transition inline-flex items-center justify-center gap-1.5"><i class="fa-solid fa-pen"></i> Bearbeiten</button>` : ''}
                     </div>
                 </div>
             `;
